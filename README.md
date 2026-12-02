@@ -2,7 +2,7 @@
 
 Okulumuz için geliştirilmiş, öğretmenlerin **yenilikçi sınıf / BT sınıfı / fen laboratuvarı** gibi ortak mekânları ders saati bazında ayırttığı ve sınıflardaki **teknik arızaları** bildirip takip ettiği bir web uygulaması.
 
-🔗 **Canlı adres:** https://golsinif.vercel.app
+🔗 **Canlı adres:** https://yenilikci-sinif.vercel.app
 
 ---
 
