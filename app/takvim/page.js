@@ -8,7 +8,7 @@ import {
 import RezervasyonIzgarasi from "@/components/RezervasyonIzgarasi";
 import KotaCubugu from "@/components/KotaCubugu";
 
-export const metadata = { title: "Rezervasyon · GölSınıf" };
+export const metadata = { title: "Rezervasyon · Yenilikçi Sınıf" };
 
 export default async function Takvim({ searchParams }) {
   const kullanici = await girisGerekli();

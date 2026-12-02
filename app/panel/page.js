@@ -7,7 +7,7 @@ import { rezervasyonIptal } from "@/app/actions/rezervasyon";
 import { bugun, okunurTarih } from "@/lib/tarih";
 import KotaCubugu from "@/components/KotaCubugu";
 
-export const metadata = { title: "Panelim · GölSınıf" };
+export const metadata = { title: "Panelim · Yenilikçi Sınıf" };
 
 export default async function Panel({ searchParams }) {
   const kullanici = await girisGerekli();

@@ -1,6 +1,6 @@
 import KayitFormu from "@/components/KayitFormu";
 
-export const metadata = { title: "Kayıt ol · GölSınıf" };
+export const metadata = { title: "Kayıt ol · Yenilikçi Sınıf" };
 
 export default function KayitSayfasi() {
   return (

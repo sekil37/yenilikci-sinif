@@ -5,7 +5,7 @@ import ArizaFormu from "@/components/ArizaFormu";
 import ArizaKarti from "@/components/ArizaKarti";
 import KotaCubugu from "@/components/KotaCubugu";
 
-export const metadata = { title: "Arıza Bildir · GölSınıf" };
+export const metadata = { title: "Arıza Bildir · Yenilikçi Sınıf" };
 
 export default async function ArizaSayfasi() {
   const kullanici = await girisGerekli();

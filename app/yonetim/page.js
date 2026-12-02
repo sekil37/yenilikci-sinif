@@ -6,7 +6,7 @@ import { ARIZA_DURUMLARI } from "@/lib/sabitler";
 import { bugun } from "@/lib/tarih";
 import ArizaKarti from "@/components/ArizaKarti";
 
-export const metadata = { title: "Yönetim · GölSınıf" };
+export const metadata = { title: "Yönetim · Yenilikçi Sınıf" };
 
 export default async function Yonetim() {
   const yonetici = await yoneticiGerekli();

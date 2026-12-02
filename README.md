@@ -1,4 +1,4 @@
-# GölSınıf – Yenilikçi Sınıf Yönetim Sistemi
+# Yenilikçi Sınıf Yönetim Sistemi
 
 Okulumuz için geliştirilmiş, öğretmenlerin **yenilikçi sınıf / BT sınıfı / fen laboratuvarı** gibi ortak mekânları ders saati bazında ayırttığı ve sınıflardaki **teknik arızaları** bildirip takip ettiği bir web uygulaması.
 
@@ -14,7 +14,7 @@ Okulumuzdaki yenilikçi sınıf; etkileşimli tahta, tabletler, robotik ve kodla
 - Mekânı hep aynı birkaç öğretmenin kullanması, diğer branşların erişememesi,
 - Akıllı tahta, projeksiyon ya da internet arızalarının koridorda söylenip unutulması.
 
-GölSınıf bu üç sorunu tek uygulamada çözer: **çakışmasız rezervasyon**, **adil kullanım kotası** ve **izlenebilir arıza bildirimi**.
+Uygulama bu üç sorunu tek uygulamada çözer: **çakışmasız rezervasyon**, **adil kullanım kotası** ve **izlenebilir arıza bildirimi**.
 
 ## Eğitsel değer: hangi öğrenme çıktısını hedefliyor?
 

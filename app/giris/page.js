@@ -1,6 +1,6 @@
 import GirisFormu from "@/components/GirisFormu";
 
-export const metadata = { title: "Giriş yap · GölSınıf" };
+export const metadata = { title: "Giriş yap · Yenilikçi Sınıf" };
 
 const MESAJLAR = {
   "giris-gerekli": { tur: "dikkat", metin: "Bu sayfayı görmek için önce giriş yapmalısınız." },
