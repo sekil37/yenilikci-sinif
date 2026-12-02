@@ -22,11 +22,6 @@ export default function KokSablon({ children }) {
         <main>
           <div className="kapsayici">{children}</div>
         </main>
-        <footer className="alt">
-          <div className="kapsayici">
-            {UYGULAMA_ADI} · {OKUL_ADI} için geliştirilmiştir.
-          </div>
-        </footer>
       </body>
     </html>
   );

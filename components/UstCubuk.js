@@ -14,11 +14,9 @@ export default async function UstCubuk() {
   return (
     <header className="ust">
       <div className="kapsayici ust-ic">
-        <Link href={kullanici ? "/panel" : "/"} className="logo">
-          <span className="logo-isaret">G</span>
-          <span>
-            {UYGULAMA_ADI}
-            <small>Yenilikçi Sınıf Yönetimi</small>
+        <Link href={kullanici ? "/panel" : "/"} className="logo" aria-label={`${UYGULAMA_ADI} ana sayfa`}>
+          <span className="logo-plaka">
+            <img src="/logo.png" alt="Yenilikçi Sınıf" width={116} height={48} />
           </span>
         </Link>
         <nav className="menu" aria-label="Ana menü">
