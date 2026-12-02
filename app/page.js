@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { mevcutKullanici } from "@/lib/oturum";
-import { OKUL_ADI } from "@/lib/sabitler";
 
 export default async function Karsilama() {
   let kullanici = null;
@@ -11,8 +10,7 @@ export default async function Karsilama() {
   return (
     <div className="izgara" style={{ gap: "1.5rem" }}>
       <section className="kahraman">
-        <span className="rozet sari">{OKUL_ADI}</span>
-        <h1 style={{ marginTop: "0.8rem" }}>Yenilikçi sınıf artık herkesin, planlı ve adil.</h1>
+        <h1>Yenilikçi sınıf artık herkesin, planlı ve adil.</h1>
         <p>
           Yenilikçi sınıfı, BT sınıfını ve fen laboratuvarını ders saati bazında ayırtın;
           bozulan akıllı tahtayı, projeksiyonu ya da interneti tek dokunuşla bildirin.

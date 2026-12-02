@@ -1,6 +1,6 @@
 # GölSınıf – Yenilikçi Sınıf Yönetim Sistemi
 
-**Kastamonu Göl Anadolu Lisesi** için geliştirilmiş, öğretmenlerin **yenilikçi sınıf / BT sınıfı / fen laboratuvarı** gibi ortak mekânları ders saati bazında ayırttığı ve sınıflardaki **teknik arızaları** bildirip takip ettiği bir web uygulaması.
+Okulumuz için geliştirilmiş, öğretmenlerin **yenilikçi sınıf / BT sınıfı / fen laboratuvarı** gibi ortak mekânları ders saati bazında ayırttığı ve sınıflardaki **teknik arızaları** bildirip takip ettiği bir web uygulaması.
 
 🔗 **Canlı adres:** https://golsinif.vercel.app
 
@@ -99,4 +99,4 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 
 ---
 
-Geliştiren: Bilişim Teknolojileri Öğretmeni, Kastamonu Göl Anadolu Lisesi
+Geliştiren: Bilişim Teknolojileri Öğretmeni

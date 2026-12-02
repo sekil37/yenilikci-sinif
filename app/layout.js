@@ -1,11 +1,11 @@
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import UstCubuk from "@/components/UstCubuk";
-import { OKUL_ADI, UYGULAMA_ADI } from "@/lib/sabitler";
+import { UYGULAMA_ADI } from "@/lib/sabitler";
 
 export const metadata = {
   title: `${UYGULAMA_ADI} – Yenilikçi Sınıf Yönetim Sistemi`,
-  description: `${OKUL_ADI} yenilikçi sınıf ve laboratuvar rezervasyonu ile arıza bildirimi uygulaması.`,
+  description: `Yenilikçi sınıf ve laboratuvar rezervasyonu ile arıza bildirimi uygulaması.`,
 };
 
 export const viewport = {
