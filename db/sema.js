@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS kullanicilar (
 
 -- Kişiye özel kota (yönetici değiştirebilir)
 ALTER TABLE kullanicilar ADD COLUMN IF NOT EXISTS haftalik_rezervasyon_hakki INT NOT NULL DEFAULT 6;
+ALTER TABLE kullanicilar ADD COLUMN IF NOT EXISTS gunluk_ariza_hakki INT NOT NULL DEFAULT 3;
 
 CREATE TABLE IF NOT EXISTS mekanlar (
   id         SERIAL PRIMARY KEY,
@@ -40,4 +41,18 @@ CREATE TABLE IF NOT EXISTS rezervasyonlar (
   UNIQUE (mekan_id, tarih, ders_saati)
 );
 CREATE INDEX IF NOT EXISTS rezervasyon_kullanici_tarih ON rezervasyonlar (kullanici_id, tarih);
+
+CREATE TABLE IF NOT EXISTS arizalar (
+  id             SERIAL PRIMARY KEY,
+  kullanici_id   INT NOT NULL REFERENCES kullanicilar(id) ON DELETE CASCADE,
+  konum          TEXT NOT NULL,
+  kategori       TEXT NOT NULL,
+  aciklama       TEXT NOT NULL,
+  oncelik        TEXT NOT NULL DEFAULT 'normal' CHECK (oncelik IN ('dusuk', 'normal', 'acil')),
+  durum          TEXT NOT NULL DEFAULT 'beklemede' CHECK (durum IN ('beklemede', 'inceleniyor', 'cozuldu')),
+  yonetici_notu  TEXT NOT NULL DEFAULT '',
+  olusturma      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  guncelleme     TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS ariza_kullanici_zaman ON arizalar (kullanici_id, olusturma);
 `;

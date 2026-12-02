@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { girisGerekli } from "@/lib/oturum";
 import { sorgu } from "@/lib/db";
-import { rezervasyonKotaOzeti } from "@/lib/kota";
+import { gunlukArizaKullanim, rezervasyonKotaOzeti } from "@/lib/kota";
+import ArizaKarti from "@/components/ArizaKarti";
 import { rezervasyonIptal } from "@/app/actions/rezervasyon";
 import { bugun, okunurTarih } from "@/lib/tarih";
 import KotaCubugu from "@/components/KotaCubugu";
@@ -12,7 +13,7 @@ export default async function Panel({ searchParams }) {
   const kullanici = await girisGerekli();
   const p = await searchParams;
 
-  const [kota, { rows: yaklasan }] = await Promise.all([
+  const [kota, { rows: yaklasan }, arizaKota, { rows: arizalarim }] = await Promise.all([
     rezervasyonKotaOzeti(kullanici.id),
     sorgu(
       `SELECT r.id, to_char(r.tarih, 'YYYY-MM-DD') AS tarih, r.ders_saati, r.sinif, r.amac, m.ad AS mekan
@@ -21,6 +22,12 @@ export default async function Panel({ searchParams }) {
         ORDER BY r.tarih, r.ders_saati
         LIMIT 20`,
       [kullanici.id, bugun()]
+    ),
+    gunlukArizaKullanim(kullanici.id),
+    sorgu(
+      `SELECT * FROM arizalar WHERE kullanici_id = $1 AND (durum <> 'cozuldu' OR guncelleme > now() - interval '7 days')
+        ORDER BY olusturma DESC LIMIT 5`,
+      [kullanici.id]
     ),
   ]);
 
@@ -44,7 +51,7 @@ export default async function Panel({ searchParams }) {
 
       <section>
         <h2>Kullanım haklarım</h2>
-        <div className="izgara izgara-2">
+        <div className="izgara izgara-3">
           <div className="kart">
             <KotaCubugu baslik="Bu hafta · rezervasyon" kullanilan={kota.buHafta.kullanilan} hak={kota.buHafta.hak}
               birim="ders saati" aciklama="Yeni haftalık hak pazartesi açılır. İptal ettiğiniz rezervasyon hakkınızı geri verir." />
@@ -52,6 +59,10 @@ export default async function Panel({ searchParams }) {
           <div className="kart">
             <KotaCubugu baslik="Gelecek hafta · rezervasyon" kullanilan={kota.gelecekHafta.kullanilan} hak={kota.gelecekHafta.hak}
               birim="ders saati" aciklama="Gelecek haftanın rezervasyonları o haftanın hakkından düşer." />
+          </div>
+          <div className="kart">
+            <KotaCubugu baslik="Bugün · arıza bildirimi" kullanilan={arizaKota.kullanilan} hak={arizaKota.hak}
+              birim="bildirim" aciklama="Hak her gün gece yarısı yenilenir." />
           </div>
         </div>
       </section>
@@ -79,6 +90,18 @@ export default async function Panel({ searchParams }) {
               </li>
             ))}
           </ul>
+        )}
+      </section>
+
+      <section className="kart">
+        <div className="baslik-satiri" style={{ marginBottom: "0.75rem" }}>
+          <h2 style={{ margin: 0 }}>Arıza bildirimlerim</h2>
+          <Link href="/ariza" className="dugme ikincil kucuk">+ Arıza bildir</Link>
+        </div>
+        {arizalarim.length === 0 ? (
+          <p className="bos-durum">Açık bir arıza bildiriminiz yok.</p>
+        ) : (
+          <ul className="liste">{arizalarim.map((a) => <ArizaKarti key={a.id} a={a} />)}</ul>
         )}
       </section>
     </div>

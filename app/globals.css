@@ -241,3 +241,39 @@ main { flex: 1; padding: 1.5rem 0 3rem; }
   .perde { place-items: end center; padding: 0; }
   .pencere { max-width: none; border-radius: 18px 18px 0 0; }
 }
+
+/* ---------- İterasyon 3 eklemeleri ---------- */
+.ayrac { border: 0; border-top: 1px solid var(--cizgi); margin: 1.1rem 0; }
+.not-kutusu { background: var(--gol-100); padding: 0.35rem 0.55rem; border-radius: 8px; margin-top: 0.25rem; }
+.istatistik { display: grid; gap: 0.2rem; }
+.istatistik strong { font-size: 2rem; color: var(--gol-700); line-height: 1.1; }
+.cubuk-grafik { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.cubuk-grafik li { display: grid; grid-template-columns: minmax(90px, 1.2fr) 2fr auto; gap: 0.6rem; align-items: center; }
+.cubuk-grafik .cubuk { height: 12px; background: var(--gol-100); border-radius: 999px; overflow: hidden; }
+.cubuk-grafik .cubuk span { display: block; height: 100%; background: linear-gradient(90deg, var(--gol-500), var(--gol-300)); border-radius: 999px; }
+.satir-form { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+.satir-form input, .satir-form select {
+  font-family: inherit; font-size: 0.9rem; padding: 0.45rem 0.55rem; border: 1px solid var(--cizgi);
+  border-radius: 8px; background: #fff; color: var(--yazi); min-width: 0;
+}
+.satir-form input[type=number] { width: 4.5rem; }
+.satir-form input:not([type]) , .satir-form input[name=not], .satir-form input[name=ad], .satir-form input[name=aciklama] { flex: 1 1 160px; }
+.tablo-kap { overflow-x: auto; }
+.tablo { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tablo th { text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--yazi-soluk); padding: 0.5rem; border-bottom: 1px solid var(--cizgi); }
+.tablo td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--cizgi); vertical-align: middle; }
+.sadece-mobil { display: none; }
+
+@media (max-width: 640px) {
+  .takvim-gun.gecmis-gun { display: none; }
+  .sadece-mobil { display: block; margin: 0; }
+  .tablo thead { display: none; }
+  .tablo, .tablo tbody, .tablo tr, .tablo td { display: block; width: 100%; }
+  .tablo tr { border-bottom: 1px solid var(--cizgi); padding: 0.5rem 0; }
+  .tablo td { border: 0; padding: 0.25rem 0; }
+  .cubuk-grafik li { grid-template-columns: 1fr auto; }
+  .cubuk-grafik .cubuk { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 640px) {
+  .menu a, .menu button.baglanti { padding: 0.4rem 0.5rem; font-size: 0.85rem; }
+}

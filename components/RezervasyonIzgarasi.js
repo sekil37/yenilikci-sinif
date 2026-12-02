@@ -10,6 +10,7 @@ export default function RezervasyonIzgarasi({
   const [secili, setSecili] = useState(null);
   const [durum, eylem, bekliyor] = useActionState(rezervasyonYap, null);
   const [sonMesaj, setSonMesaj] = useState(null);
+  const gecmisGunSayisi = gunler.filter((g) => g.tarih < bugun).length;
 
   // Başarılı kayıttan sonra pencereyi kapat ve mesajı üstte göster
   useEffect(() => {
@@ -31,11 +32,14 @@ export default function RezervasyonIzgarasi({
         </div>
       )}
 
+      {gecmisGunSayisi > 0 && gecmisGunSayisi < gunler.length && (
+        <p className="kucuk soluk sadece-mobil">Geçmiş {gecmisGunSayisi} gün gizlendi.</p>
+      )}
       <div className="takvim">
         {gunler.map((gun) => {
           const gecmis = gun.tarih < bugun;
           return (
-            <section key={gun.tarih} className={`takvim-gun${gun.tarih === bugun ? " bugun" : ""}`}>
+            <section key={gun.tarih} className={`takvim-gun${gun.tarih === bugun ? " bugun" : ""}${gecmis ? " gecmis-gun" : ""}`}>
               <header>
                 <strong>{gun.ad}</strong>
                 <span className="kucuk soluk">{new Date(gun.tarih + "T00:00:00Z").toLocaleDateString("tr-TR", { day: "numeric", month: "short", timeZone: "UTC" })}</span>
